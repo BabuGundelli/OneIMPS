@@ -1,0 +1,141 @@
+package olivecrypto.imps.domain;
+
+import java.io.Serializable;
+import java.math.BigDecimal;
+import java.util.Date;
+
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Getter
+@Setter
+@NoArgsConstructor
+public class TranLog implements Serializable {
+	private static final long serialVersionUID = -2330170385304087740L;
+
+	private Long id;
+	private String source;
+	private String sourceIp;
+	private Date txndate;
+	private String messagetype; //
+	private String processingcode;
+	private String traninfo;
+	private String trantype;
+	private Integer amount;
+	private BigDecimal tranAmount;
+	private String merchantid;
+	private String mid;
+	private String tid;
+	private String rrn;
+	private String stan;
+	private String responsecode;
+	private String auxmid;
+	private String auxtid;
+	private String auxrrn;
+	private String auxstan;
+	private String auxrc;
+	private String tranChannel;
+	private String beneMobileNumber;
+	private String benemmid;
+	private String beneaccountnumber;
+	private String benename;
+	private String beneifsc;
+	private String mcc;
+	private String remittorMobileNumber;
+	private String remittormmid;
+	private String remittoraccountnumber;
+	private String remittorname;
+	private String remarks;
+	private String creditaccountnumber;
+	private String debitaccountnumber;
+	private String merchantrefnumber;
+	private Date settlementdate;
+	private Date postingdate;
+	private String postingstatus;
+	private String postingstatus2;
+	private String reversalrequired;
+	private boolean isreversed;
+	private Long prevtranid;
+	private Long reconid;
+	private long duration;
+	private long outstanding;
+	private String status;
+	private String failurecode;
+	private String authcode;
+	private String auxauthcode;
+	private String auxremarks;
+	private String requestid;
+	private String mspId;
+	private String reconResponseCode;
+	private String reconResponseMessage;
+	private Date reconResponseDate;
+	private String smsStatus = "O";
+	private String cbsMuxName;
+	private String txnid;
+	private String msgId;
+	private String initiationMode;
+	private String purpose;
+	private String subType;
+	private String originalTS;
+	private String refCategory;
+	private String originatorId;
+	private String acquirerId;
+	private String cityRc;
+	private String cityApprovalNum;
+	private String remmiterifsc;
+	private String isCityTxn;
+	private String servicechargeamount;
+	private String complaintRaised = "N";
+	private String adjcode;
+	private String adjflag;
+	private String adjremarks;
+	private String adjamount;
+	private String remitteracctype;
+	private String beneficiaryacctype;
+	private Date recondate;
+	private String npciRc;
+	private String npci_rc;
+	private String cbsRc;
+	private String respTimestamp;
+	private String failureReason;
+	private String beneId;
+	private String remittorId;
+	private String remittorIFSC;
+	private String correspondentBankIfsc;
+	private String respondentAccountNo;
+	private String respondentName;
+	private String originatorName;
+	private String originatorAddress;
+	private String beneficiaryCustomerName;
+	private String purposeCode;
+	private String sentToNpci = "NO";
+	private String isLateGood;
+	private String tenant;
+	private Date cbsReqDate;
+	private Date cbsResDate;
+	private String bankCode;
+	private String ccReqRefNo;
+	private String ccApiResult;
+	private String ccErrorCode;
+	private String ccErrorDesc;
+	private String postccReqRefNo;
+	private String beneNameFromChannel;
+	private String reqType;
+	private String serverIp;
+	private String ipaddress;
+	private String lob;
+	private String efrmResponse;
+	// Bulk
+	private String parentTxnid;
+	private String parentRrn;
+	
+	/* PNB properties */
+	private String beneAadhar;
+	private Date modifiedDate;
+	private String modifiedDescription;
+	private String remitterLocation;
+	private String remitterPincode;
+	private String isCreditCard;
+	private String remittorNbin;
+}

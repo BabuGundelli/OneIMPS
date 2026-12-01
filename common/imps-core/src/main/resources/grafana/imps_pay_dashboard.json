@@ -1,0 +1,29 @@
+
+{
+  "dashboard": {
+    "id": null,
+    "title": "IMPS Pay API Dashboard",
+    "uid": "imps-pay-api",
+    "timezone": "browser",
+    "panels": [
+      {
+        "type": "graph",
+        "title": "HTTP Requests",
+        "targets": [
+          {
+            "expr": "http_server_requests_seconds_count{application=\"imps-pay-api\"}"
+          }
+        ]
+      },
+      {
+        "type": "graph",
+        "title": "Connection Pool Active",
+        "targets": [
+          {
+            "expr": "connection_provider_max_connections{provider=\"impsWebConnectionPool\"}"
+          }
+        ]
+      }
+    ]
+  }
+}

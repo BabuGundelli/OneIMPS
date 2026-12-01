@@ -1,0 +1,7 @@
+<?xml version="1.0" ?>
+<mux class="org.jpos.q2.iso.QMUX" logger="CBS_Q2" name="cbs-host-mux">
+ <ready>cbs-adaptor.ready</ready>
+ <in>cbs-receive</in>
+ <out>cbs-send</out>
+ <unhandled>cbs-unhandled</unhandled> 
+</mux>

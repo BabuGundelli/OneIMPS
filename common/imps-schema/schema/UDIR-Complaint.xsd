@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:udir="http://npci.org/udir/schema/"
+           targetNamespace="http://npci.org/udir/schema/"
+           elementFormDefault="qualified">
+	<xs:include schemaLocation="UDIR-Common.xsd"></xs:include>
+	
+	<xs:element name="ReqComplaint">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="Head" type="udir:headType" />
+				<xs:element name="Txn" type="udir:Txn" />
+				<xs:element name="Complaint" type="udir:Complaint"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+  
+  
+        
+    <xs:element name="RespComplaint">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Head" type="udir:headType" />
+		<xs:element name="Txn" type="udir:Txn" />
+        <xs:element name="Complaint" type="udir:Complaint"/>
+
+	<xs:element name="Resp">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="Ref" minOccurs="0"
+					maxOccurs="unbounded">
+					<xs:complexType>
+						<xs:attribute name="type" type="xs:string" />
+						<xs:attribute name="settAmount" type="xs:string" />
+						<xs:attribute name="settCurrency" type="xs:string" />
+						<xs:attribute name="approvalNum" type="xs:string" />
+						<xs:attribute name="code" type="xs:string" />
+						<xs:attribute name="ifscCode" type="xs:string" />
+						<xs:attribute name="accountNumber" type="xs:string" />
+						<xs:attribute name="mmid" type="xs:string" />
+						<xs:attribute name="mobileNumber" type="xs:string" />
+						<xs:attribute name="orgRrn" type="xs:string" />
+						<xs:attribute name="orgTxnDate" type="xs:string" />
+						<xs:attribute name="orgTxnAmt" type="xs:string" />
+						<xs:attribute name="note" type="xs:string" />
+						<xs:attribute name="acquirerId" type="xs:string" />
+					</xs:complexType>
+				</xs:element>
+
+				<xs:element name="RefDisp" minOccurs="0"
+					maxOccurs="unbounded">
+					<xs:complexType>
+						<xs:attribute name="type" type="xs:string" />
+						<xs:attribute name="adjAmt" type="xs:string" />
+						<xs:attribute name="settCurrency" type="xs:string" />
+						<xs:attribute name="adjTs" type="xs:string" />
+						<xs:attribute name="adjRefId" type="xs:string" />
+						<xs:attribute name="adjCode" type="xs:string" />
+						<xs:attribute name="adjFlag" type="xs:string" />
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+			<xs:attribute name="reqMsgId" type="xs:string" />
+			<xs:attribute name="crn" type="xs:string" />
+			<xs:attribute name="result" type="xs:string" />
+			<xs:attribute name="txnRespCode" type="xs:string" />
+		</xs:complexType>
+	</xs:element>
+     
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  
+
+</xs:schema>

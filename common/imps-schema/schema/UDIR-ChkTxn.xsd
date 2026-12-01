@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:udir="http://npci.org/udir/schema/"
+           targetNamespace="http://npci.org/udir/schema/"
+           elementFormDefault="qualified">
+  
+  <xs:include schemaLocation="UDIR-Common.xsd"></xs:include>
+  
+  <xs:element name="ReqChkTxn">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Head" type="udir:headType" />
+       	 <xs:element name="Txn" type="udir:Txn" />
+       	 <xs:element name="Payer" type="udir:Payer"/>
+		<xs:element name="Payee" type="udir:Payee" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- Define the Response element -->
+  <xs:element name="RespChkTxn">
+    <xs:complexType>
+      <xs:sequence>
+      <xs:element name="Head" type="udir:headType" />
+       	 <xs:element name="Txn" type="udir:Txn" />
+        <xs:element name="Resp">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Ref" type="udir:Ref" minOccurs="0" maxOccurs="unbounded"/>        
+              <xs:element name="RefDisp" minOccurs="0" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:attribute name="type" type="xs:string" />
+                  <xs:attribute name="adjAmt" type="xs:string" />
+                  <xs:attribute name="settCurrency" type="xs:string" />
+                  <xs:attribute name="adjTs" type="xs:string" />
+                  <xs:attribute name="adjRefId" type="xs:string" />
+                  <xs:attribute name="adjCode" type="xs:string" />
+                  <xs:attribute name="adjFlag" type="xs:string" />
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+            <xs:attribute name="reqMsgId" type="xs:string" />
+            <xs:attribute name="result" type="xs:string" />
+            <xs:attribute name="txnRespCode" type="xs:string" />
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

@@ -1,0 +1,61 @@
+
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        maven {
+            name = "oliveNexus"
+            url = uri('https://maven.olivecrypto.com/repository/olive-maven-release/')
+           allowInsecureProtocol = true
+            credentials {
+                username = 'olive-ci-deployer'.trim()
+                password = 'Olive123!'.trim()
+            }
+            authentication {
+                create("basic", BasicAuthentication)
+            }
+        }
+    }
+}
+
+rootProject.name = 'OneIMPS'
+
+// Common modules
+include ':imps-schema'
+include ':imps-dto'
+include ':imps-common-vo'
+include ':imps-core'
+
+project(':imps-schema').projectDir =
+        file('common/imps-schema')
+
+project(':imps-dto').projectDir =
+        file('common/imps-dto')
+
+project(':imps-common-vo').projectDir =
+        file('common/imps-common-vo')
+
+project(':imps-core').projectDir =
+        file('common/imps-core')
+
+
+// Business applications
+include ':inward-fin'
+include ':outward-fin'
+include ':inward-meta'
+include ':outward-meta'
+include ':imps-bulkpay'
+
+project(':inward-fin').projectDir =
+        file('business/inward-fin')
+
+project(':outward-fin').projectDir =
+        file('business/outward-fin')
+
+project(':inward-meta').projectDir =
+        file('business/inward-meta')
+
+project(':outward-meta').projectDir =
+        file('business/outward-meta')
+        
+project(':imps-bulkpay').projectDir =
+        file('business/imps-bulkpay')

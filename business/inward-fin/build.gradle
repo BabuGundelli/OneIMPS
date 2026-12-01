@@ -1,0 +1,204 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.5.14'
+    id 'io.spring.dependency-management' version '1.1.7'
+    id 'maven-publish'
+}
+
+apply from: 'version.gradle'
+
+group = 'olivecrypto-oneimpssit'
+version = loadVersion().getVersion()
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+repositories {
+    mavenCentral()
+
+    // Internal Olive Maven repository for private dependencies
+    maven {
+        url = uri('https://maven.olivecrypto.com/repository/olive-maven-release/')
+        credentials {
+            username = 'olive-ci-deployer'
+            password = 'Olive123!'
+        }
+    }
+}
+
+dependencies {
+
+    // Internal IMPS modules - their classes/resources are included in the aggregated JAR
+    implementation project(':imps-schema')
+    implementation project(':imps-dto')
+    implementation project(':imps-common-vo')
+    implementation project(':imps-core')
+
+    // External dependencies - NOT bundled inside the aggregated JAR
+    implementation 'olivecrypto:olive-jpos:2.1.0-RELEASE@jar'
+    implementation 'joda-time:joda-time:2.7'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-webflux'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'com.google.code.gson:gson:2.8.0'
+
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+// This is a library JAR, not an executable Spring Boot JAR.
+tasks.named('bootJar') {
+    enabled = false
+}
+
+tasks.named('jar') {
+    enabled = true
+}
+
+// ------------------------------------------------------
+// Common configuration for aggregated JARs
+// ------------------------------------------------------
+
+def internalModules = [
+    ':imps-schema',
+    ':imps-dto',
+    ':imps-common-vo',
+    ':imps-core'
+]
+
+def configureAggregatedJar = { Jar jarTask, String environment ->
+
+    // Include inward-fin's own classes and resources
+    jarTask.dependsOn(tasks.named('classes'))
+    jarTask.from(sourceSets.main.output)
+
+    // Include compiled classes and resources from all four internal modules
+    internalModules.each { modulePath ->
+
+        def moduleProject = project(modulePath)
+
+        jarTask.dependsOn(moduleProject.tasks.named('classes'))
+
+        jarTask.from(moduleProject.sourceSets.main.output)
+    }
+
+    // Artifact name and version
+    jarTask.archiveBaseName.set('inward-fin')
+
+    if (environment == 'uat') {
+        jarTask.archiveVersion.set("${project.version}-SNAPSHOT")
+    } else if (environment == 'prod') {
+        jarTask.archiveVersion.set("${project.version}-RELEASE")
+    } else {
+        jarTask.archiveVersion.set("${project.version}")
+    }
+
+    // Prevent duplicate files from being added
+    jarTask.duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+
+    jarTask.manifest {
+        attributes(
+            'Implementation-Title': 'inward-fin',
+            'Implementation-Version': jarTask.archiveVersion.get(),
+            'Created-By': "Gradle ${gradle.gradleVersion}",
+            'Build-Jdk': System.getProperty('java.version'),
+            'Build-Environment': environment.toUpperCase()
+        )
+    }
+}
+
+// ------------------------------------------------------
+// Normal aggregated JAR
+// ------------------------------------------------------
+
+tasks.named('jar', Jar) {
+    configureAggregatedJar(delegate, 'normal')
+}
+
+// ------------------------------------------------------
+// UAT aggregated JAR
+// ------------------------------------------------------
+
+tasks.register('uatJar', Jar) {
+    dependsOn 'patchVersionUpdate'
+    configureAggregatedJar(delegate, 'uat')
+}
+
+// ------------------------------------------------------
+// PROD aggregated JAR
+// ------------------------------------------------------
+
+tasks.register('prodJar', Jar) {
+    dependsOn 'patchVersionUpdate'
+    configureAggregatedJar(delegate, 'prod')
+}
+
+// ------------------------------------------------------
+// Maven Publishing
+// ------------------------------------------------------
+
+publishing {
+
+    publications {
+
+        create('uatPublication', MavenPublication) {
+
+            artifact(tasks.named('uatJar'))
+
+            groupId = project.group.toString()
+            artifactId = 'inward-fin'
+            version = "${project.version}-SNAPSHOT"
+        }
+
+        create('prodPublication', MavenPublication) {
+
+            artifact(tasks.named('prodJar'))
+
+            groupId = project.group.toString()
+            artifactId = 'inward-fin'
+            version = "${project.version}-RELEASE"
+        }
+    }
+
+    repositories {
+
+        // UAT Snapshot repository
+        maven {
+            name = 'oliveNexusSnapshot'
+            url = uri(
+                'https://maven.olivecrypto.com/repository/olive-maven-snapshot/'
+            )
+
+            credentials {
+                username = 'olive-ci-deployer'
+            	password = 'Olive123!'
+            }
+        }
+
+        // PROD Release repository
+        maven {
+            name = 'oliveNexusRelease'
+            url = uri(
+                'https://maven.olivecrypto.com/repository/olive-maven-release/'
+            )
+
+            credentials {
+                username = 'olive-ci-deployer'
+            	password = 'Olive123!'
+            }
+        }
+    }
+}
+
+// ------------------------------------------------------
+// Existing build configuration
+// ------------------------------------------------------
+
+tasks.named('compileTestJava') {
+    enabled = false
+}

@@ -1,0 +1,28 @@
+<channel-adaptor name='cbs-adaptor' class="org.jpos.q2.iso.ChannelAdaptor" logger="CBS_Q2">
+ 
+ 
+ <!--  <channel class="org.jpos.iso.channel.NACChannel" header="49534f303136303030303530" logger="CBS_Q2"
+       packager="com.olive.jswitch.imps.pnb.packager.PnbPackager">   
+   
+  <property name="delay" value="0" />   
+<property name="tcpdelay" value="true" />  
+  
+   <property name="host" value="10.192.3.82" /> 
+  <property name="port" value="34900" />
+     <property name="timeout" value="600000"/>
+
+ </channel>-->
+ 
+  <channel class="org.jpos.iso.channel.LoopbackChannel" logger="CBS_Q2">
+
+    <filter class="org.jpos.bsh.BSHFilter" direction="incoming">
+       <property name="source" value="./cfg/simulator3.bsh" />
+    </filter>
+ </channel>    
+ <in>cbs-send</in>        
+ <out>cbs-receive</out> 
+
+  <reconnect-delay>15000</reconnect-delay>
+</channel-adaptor>
+     
+

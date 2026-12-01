@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	xmlns:udir="http://npci.org/udir/schema/"
+	targetNamespace="http://npci.org/udir/schema/"
+	elementFormDefault="qualified">
+
+	<xs:complexType name="headType">
+	  <xs:attribute name="msgId" type="xs:string" use="required" />
+      <xs:attribute name="orgId" type="xs:string" use="required" />
+      <xs:attribute name="prodType" type="xs:string" use="required" />
+      <xs:attribute name="ts" type="xs:string" use="required" />
+      <xs:attribute name="ver" type="xs:string" use="required" />
+	</xs:complexType>
+
+	
+	 
+    <xs:complexType name="Txn">
+      <xs:attribute name="id" type="xs:string" use="required" />
+      <xs:attribute name="note" type="xs:string" use="optional" />
+      <xs:attribute name="orgRrn" type="xs:string" use="required" />
+      <xs:attribute name="orgTxnDate" type="xs:string" use="required" />
+      <xs:attribute name="orgTxnAmt" type="xs:string" use="required" />
+      <xs:attribute name="refUrl" type="xs:string" use="required" />
+      <xs:attribute name="subType" type="xs:string" use="required" />
+      <xs:attribute name="ts" type="xs:string" use="required" />
+      <xs:attribute name="type" type="xs:string" use="required" />
+      <xs:attribute name="acquirerId" type="xs:string" use="required" />
+      <xs:attribute name="orgTranType" type="xs:string" use="required" />
+	  <xs:attribute type="xs:string" name="refId" />
+      <!-- Conditional attributes -->
+      <xs:attribute name="mmid" type="xs:string" use="optional" />
+      <xs:attribute name="mobileNumber" type="xs:string" use="optional" />
+      <xs:attribute name="ifscCode" type="xs:string" use="optional" />
+      <xs:attribute name="accountNumber" type="xs:string" use="optional" />
+    </xs:complexType>
+ 
+
+	<xs:simpleType name="deviceTagNameType">
+	<xs:restriction base="xs:string">
+		<xs:enumeration value="MOBILE" />
+		<xs:enumeration value="GEOCODE" />
+		<xs:enumeration value="LOCATION" />
+		<xs:enumeration value="IP" />
+		<xs:enumeration value="TYPE" />
+		<xs:enumeration value="ID" />
+		<xs:enumeration value="OS" />
+		<xs:enumeration value="APP" />
+		<xs:enumeration value="CAPABILITY" />
+		<xs:enumeration value="TELECOM" />
+		<xs:enumeration value="cardAccpTrId" />
+		<xs:enumeration value="cardAccIdCode" />
+	</xs:restriction>
+</xs:simpleType>
+
+<xs:complexType name="deviceType">
+	<xs:sequence>
+		<xs:element name="Tag" maxOccurs="100" minOccurs="1">
+			<xs:complexType>
+				<xs:attribute type="udir:deviceTagNameType" name="name" use="required" />
+				<xs:attribute type="xs:string" name="value" use="required" />
+			</xs:complexType>
+		</xs:element>
+	</xs:sequence>
+</xs:complexType>
+
+	<xs:complexType name="Complaint">
+		<xs:attribute name="reqAdjFlag" type="xs:string" />
+		<xs:attribute name="reqAdjCode" type="xs:string" />
+		<xs:attribute name="reqAdjAmount" type="xs:string" />
+		<xs:attribute name="comments" type="xs:string" />
+	</xs:complexType>
+		
+<xs:complexType name="payerInfoType">
+	<xs:simpleContent>
+		<xs:extension base="xs:string">
+			<xs:attribute type="xs:string" name="type" />
+			<xs:attribute type="xs:string" name="id" use="required" />
+			<xs:attribute type="xs:string" name="status" />
+		</xs:extension>
+	</xs:simpleContent>
+</xs:complexType>
+	<xs:complexType name="infoType">
+		<xs:sequence>
+			<xs:element name="Identity" type="udir:identityType" />
+			<xs:element name="Rating" type="udir:ratingType"
+				minOccurs="0" maxOccurs="1" />
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:simpleType name="whiteListedConstant">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="TRUE" />
+			<xs:enumeration value="FALSE" />
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="ratingType">
+		<xs:simpleContent>
+			<xs:extension base="xs:string">
+				<xs:attribute type="udir:whiteListedConstant"
+					name="verifiedAddress" use="optional" />
+			</xs:extension>
+		</xs:simpleContent>
+	</xs:complexType>
+	<xs:simpleType name="identityConstant">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="PAN" />
+			<xs:enumeration value="BANK" />
+			<xs:enumeration value="AADHAAR" />
+			<xs:enumeration value="ACCOUNT" />
+			<xs:enumeration value="GSTIN" />
+			<xs:enumeration value="PASSPORT" />
+			<xs:enumeration value="VOTERID" />
+			<xs:enumeration value="DRIVINGLICENSE" />
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:complexType name="identityType">
+		<xs:attribute type="udir:identityConstant" name="type"
+			use="required" />
+		<xs:attribute type="xs:string" name="verifiedName"
+			use="required" />
+		<xs:attribute type="xs:string" name="id" />
+	</xs:complexType>
+	
+	<xs:complexType name="amountType">
+		<xs:attribute type="xs:string" name="value" use="required" />
+		<xs:attribute type="xs:string" name="curr" use="required" />
+	</xs:complexType>
+	
+	<xs:simpleType name="accountDetailType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="IIN" />
+			<xs:enumeration value="UIDNUM" />
+			<xs:enumeration value="IFSC" />
+			<xs:enumeration value="ACTYPE" />
+			<xs:enumeration value="ACNUM" />
+			<xs:enumeration value="MMID" />
+			<xs:enumeration value="MOBNUM" />
+			<xs:enumeration value="CARDNUM" />
+			<xs:enumeration value="CREDIT" />
+			<xs:enumeration value="PPIWALLET" />
+			<xs:enumeration value="BANKWALLET" />
+			<xs:enumeration value="SEMICLOSEDBANKWALLET" />
+			<xs:enumeration value="SEMICLOSEDPPIWALLET" />
+			<xs:enumeration value="NRO" />
+			<xs:enumeration value="UIDTOKEN" />
+			<xs:enumeration value="VID" />
+		</xs:restriction>
+	</xs:simpleType>
+	
+	<xs:simpleType name="addressType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="AADHAAR" />
+			<xs:enumeration value="ACCOUNT" />
+			<xs:enumeration value="MOBILE" />
+			<xs:enumeration value="CARD" />
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="accountType">
+		<xs:sequence>
+			<xs:element name="Detail" maxOccurs="10" minOccurs="1">
+				<xs:complexType>
+					<xs:attribute type="udir:accountDetailType" name="name"
+						use="required" />
+					<xs:attribute type="xs:string" name="value" use="required" />
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+		<xs:attribute type="udir:addressType" name="addrType" use="required" />
+	</xs:complexType>
+	<!-- Payer Details -->
+	<xs:complexType name="Payer">
+	<xs:sequence>
+		<xs:element name="Info" type="udir:infoType" minOccurs="0"
+			maxOccurs="1" />
+		<xs:element name="Device" type="udir:deviceType"
+			minOccurs="0" maxOccurs="1" />
+		<xs:element name="Identity" type="udir:identityType" />
+		<xs:element name="Amount" type="udir:amountType"
+			minOccurs="0" maxOccurs="1" />
+		<xs:element name="Ac" type="udir:accountType" minOccurs="0"
+			maxOccurs="1" />
+
+		<!-- <xs:element name="Creds" type="upi:credsType" minOccurs="0" maxOccurs="1" 
+			/> <xs:element name="NewCred" type="upi:credsType" minOccurs="0" maxOccurs="1" 
+			/> <xs:element name="Merchant" type="upi:merchantType" maxOccurs="1" minOccurs="0" 
+			/> <xs:element name="Institution" type="upi:institutionType" minOccurs="0" 
+			/> <xs:element name="Consent" type="upi:consentType" minOccurs="0" /> upi-billion 
+			to upi-merge <xs:element name="ReqIdDetails" type="upi:reqIdDetails" minOccurs="0" 
+			/> upi-billion to upi-merge <xs:element name="RegIdDetails" type="upi:regIdDetailsType" 
+			maxOccurs="1" minOccurs="0" /> -->
+		<!-- mobile mapper end -->
+	</xs:sequence>
+	<xs:attribute name="addr" type="xs:string" />
+	<xs:attribute name="name" type="xs:string" />
+	<xs:attribute name="seqNum" type="xs:string" />
+	<xs:attribute name="type" type="xs:string" />
+	<xs:attribute name="code" type="xs:string" />
+
+</xs:complexType>	
+
+
+    <xs:complexType name="Ref">
+      <xs:attribute name="acquirerId" type="xs:unsignedLong" use="optional" />
+      <xs:attribute name="approvalNum" type="xs:unsignedLong" use="optional" />
+      <xs:attribute name="note" type="xs:string" use="optional" />
+      <xs:attribute name="mmid" type="xs:string" use="optional" />
+      <xs:attribute name="mobileNumber" type="xs:string" use="optional" />
+      <xs:attribute name="ifscCode" type="xs:string" use="optional" />
+      <xs:attribute name="accountNumber" type="xs:string" use="optional" />
+      <xs:attribute name="orgRrn" type="xs:unsignedLong" use="optional" />
+      <xs:attribute name="orgTxnAmt" type="xs:decimal" use="optional" />
+      <xs:attribute name="orgTxnDate" type="xs:string" use="optional" />
+      <xs:attribute name="settAmount" type="xs:decimal" use="optional" />
+	  <xs:attribute name="settCurrency" type="xs:unsignedShort" use="optional" />
+	  <xs:attribute name="type" type="xs:string" use="required" />
+	  <xs:attribute name="adjCode" type="xs:string" use="optional" />
+	  <xs:attribute name="adjFlag" type="xs:string" use="optional" />
+	  <xs:attribute name="adjRemarks" type="xs:string" use="optional" />
+	  <xs:attribute name="procStatus" type="xs:string" use="optional" />
+	  <xs:attribute name="adjAmt" type="xs:decimal" use="optional" />
+	  <xs:attribute name="adjTs" type="xs:string" use="optional" />
+	 
+    </xs:complexType>
+    
+    
+    <xs:complexType name="RefDisp">
+      <xs:attribute name="adjAmt" type="xs:decimal" use="optional" />
+      <xs:attribute name="adjCode" type="xs:string" use="optional" />
+      <xs:attribute name="adjFlag" type="xs:string" use="optional" />
+      <xs:attribute name="adjRefId" type="xs:unsignedLong" use="optional" />
+      <xs:attribute name="adjTs" type="xs:string" use="optional" />
+      <xs:attribute name="setCurrency" type="xs:unsignedShort" use="optional" />
+      <xs:attribute name="type" type="xs:string" use="required" />
+    </xs:complexType>
+  
+
+ <xs:complexType name="Payee">
+          <xs:sequence>
+            <xs:element name="Amount" type="udir:amountType"/>
+            <xs:element name="Ac" type="udir:accountType"/>
+         </xs:sequence>
+          <xs:attribute name="seqNum" type="xs:string" />
+          <xs:attribute name="type" type="xs:string" />
+          <xs:attribute name="code" type="xs:string" />
+ </xs:complexType>	
+	
+</xs:schema>

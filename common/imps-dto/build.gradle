@@ -1,0 +1,176 @@
+buildscript {
+    repositories {
+        mavenCentral()        
+        gradlePluginPortal()
+    }
+    dependencies {
+       // classpath "eu.davidea:grabver:2.0.2"
+    	classpath "nu.studer:java-ordered-properties:1.0.4"
+    }
+}
+plugins {
+	id 'java'
+	id 'eclipse'
+	id 'org.springframework.boot' version '3.5.14'
+	id 'io.spring.dependency-management' version '1.1.7'
+    //id "eu.davidea.grabver" version "2.0.2"
+	//id 'olivecrypto.versionincrement' version '1.0.0' 
+    id 'maven-publish'
+    id "org.sonarqube" version "4.4.1.3373"
+    id 'jacoco' 
+}
+
+apply plugin: "org.sonarqube"
+ 
+jacoco {
+    toolVersion = "0.8.12"
+}
+ 
+tasks.named('test') {
+    useJUnitPlatform()
+    finalizedBy 'jacocoTestReport'
+}
+ 
+jacocoTestReport {
+    dependsOn test
+    reports {
+        xml.required = true
+        html.required = true
+    }
+}
+group = 'olivecrypto-oneimps'
+
+apply from: 'version.gradle'
+version = loadVersion().getVersion()
+
+jar.enabled=true
+bootJar.enabled=false
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+configurations {
+	compileOnly {
+		extendsFrom annotationProcessor
+	}
+}
+
+repositories { 
+	mavenCentral()
+	maven { url 'https://repo.spring.io/milestone' }
+	maven { url 'https://repo.spring.io/snapshot' }
+	maven { url "https://plugins.gradle.org/m2/" }
+	maven { url "https://repo.spring.io/libs-milestone" }
+	maven {
+            name = "oliveNexus"
+            url = uri('https://maven.olivecrypto.com/repository/olive-maven-release/')
+           allowInsecureProtocol = true
+            credentials {
+                username = 'olive-ci-deployer'.trim()
+                password = 'Olive123!'.trim()
+            }
+            authentication {
+                create("basic", BasicAuthentication)
+            }
+        }
+        
+      maven {
+            name = "oliveNexus"
+            url = uri('https://maven.olivecrypto.com/repository/olive-maven-snapshot/')
+           allowInsecureProtocol = true
+            credentials {
+                username = 'olive-ci-deployer'.trim()
+                password = 'Olive123!'.trim()
+            }
+            authentication {
+                create("basic", BasicAuthentication)
+            }
+        }
+}
+
+dependencies {
+	compileOnly 'org.projectlombok:lombok'
+	annotationProcessor 'org.projectlombok:lombok'
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+def configureCustomJar = { Jar jarTask, String environment ->
+
+    jarTask.dependsOn(tasks.named('classes'))
+    jarTask.from(sourceSets.main.output)
+    jarTask.archiveBaseName.set('imps-dto')
+    def suffix = environment == 'uat' ? '-SNAPSHOT' : '-RELEASE'
+    jarTask.archiveVersion.set("${version}${suffix}")
+    jarTask.manifest {
+        attributes(
+            'Implementation-Title': project.name,
+            //'Implementation-Version': "${version}${suffix}",
+            'Created-By': "Gradle ${gradle.gradleVersion}",
+            'Build-Jdk': "${System.properties['java.version']} (${System.properties['java.vendor']} ${System.properties['java.vm.version']})",
+            'Build-Timestamp': new java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSZ").format(new Date()),
+            'Build-OS': "${System.properties['os.name']} ${System.properties['os.arch']} ${System.properties['os.version']}",
+            'Build-Environment': environment.toUpperCase()
+        )
+    }
+}
+
+tasks.register('uatJar', Jar) {
+    dependsOn 'patchVersionUpdate'
+    configureCustomJar(delegate, 'uat')
+}
+
+tasks.register('prodJar', Jar) {
+    dependsOn 'patchVersionUpdate'
+    configureCustomJar(delegate, 'prod')
+}
+
+publishing {
+    publications {
+        // UAT SNAPSHOT Publication
+        uatPublication(MavenPublication) {
+            artifact(tasks.named('uatJar'))
+            groupId = project.group.toString()
+            artifactId = 'imps-dto'
+            version = "${version}-SNAPSHOT"
+        }
+        // PROD RELEASE Publication
+        prodPublication(MavenPublication) {
+            artifact(tasks.named('prodJar'))
+            groupId = project.group.toString()
+            artifactId = 'imps-dto'
+            version = version
+        }
+    }
+    repositories {
+        // Olive Nexus SNAPSHOT Repository
+        maven {
+            name = 'oliveNexusSnapshot'
+            url = uri('https://maven.olivecrypto.com/repository/olive-maven-snapshot/')
+            credentials {
+               username = 'olive-ci-deployer'
+                password = 'Olive123!'
+            }
+        }
+        // Olive Nexus RELEASE Repository
+        maven {
+            name = 'oliveNexusRelease'
+            url = uri('https://maven.olivecrypto.com/repository/olive-maven-release/')
+            credentials {
+                username = 'olive-ci-deployer'
+                password = 'Olive123!'
+            }
+        }
+    }
+}
+
+sonarqube {
+    properties {
+        property "sonar.projectKey", "imps-dto"
+        property "sonar.host.url", "https://sonar.olivecrypto.com"
+        property "sonar.login", "sqp_bcde7d19f3e6865151cb0d139ce9eb5c731a10b7"
+        property "sonar.coverage.jacoco.xmlReportPaths", "build/reports/jacoco/test/jacocoTestReport.xml"
+    }
+}

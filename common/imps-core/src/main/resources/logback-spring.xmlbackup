@@ -1,0 +1,49 @@
+<configuration>
+    <include resource="org/springframework/boot/logging/logback/base.xml"/>
+
+    <!-- Appender for ALL logs -->
+    <appender name="UBI_ALL_LOG" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/ubi-all.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/ubi-all.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory> <!-- Optional: keeps 30 days of logs -->
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Payload log -->
+    <appender name="PAYLOAD_LOG" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/payload.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/payload.%d{yyyy-MM-dd}.log</fileNamePattern>
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Health log -->
+    <appender name="HEALTH_LOG" class="ch.qos.logback.core.FileAppender">
+        <file>logs/health.log</file>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Logger for payload logs -->
+    <logger name="olivecrypto.imps" level="DEBUG" additivity="false">
+        <appender-ref ref="PAYLOAD_LOG"/>
+    </logger>
+
+    <!-- Logger for health logs -->
+    <logger name="HealthLogger" level="INFO" additivity="false">
+        <appender-ref ref="HEALTH_LOG"/>
+    </logger>
+
+    <!-- Root logger for ALL logs -->
+    <root level="INFO">
+        <appender-ref ref="UBI_ALL_LOG"/>
+    </root>
+</configuration>

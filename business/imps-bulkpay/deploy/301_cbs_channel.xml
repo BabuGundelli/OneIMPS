@@ -1,0 +1,23 @@
+<channel-adaptor name='cbs-adaptor' class="org.jpos.q2.iso.ChannelAdaptor" logger="CBS_Q2">
+     
+ <!-- <channel class="org.jpos.iso.channel.NACChannel" logger="Q2"
+       packager="olivecrypto.imps.kotak.cbs.c24.KotakIMPSPackager">
+     <property name="host" value="127.0.0.1" />
+     <property name="port" value="7777" />
+ </channel> -->
+ 
+  <channel class="org.jpos.iso.channel.LoopbackChannel" logger="CBS_Q2">
+
+    <filter class="org.jpos.bsh.BSHFilter" direction="incoming">
+       <property name="source" value="./cfg/simulator3.bsh" />
+    </filter>
+ </channel>    
+ 
+ 
+ <in>cbs-send</in>        
+ <out>cbs-receive</out> 
+
+  <reconnect-delay>15000</reconnect-delay>
+</channel-adaptor>
+     
+

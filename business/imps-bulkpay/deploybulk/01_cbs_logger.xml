@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<logger name="CBS_Q2" class="org.jpos.q2.qbean.LoggerAdaptor">
+ 
+ <log-listener class="org.jpos.util.DailyLogListener">
+    <property name="window" value="3600" /> <!-- optional, default one day 86400 -->
+    <property name="prefix" value="./log/cbs" />
+    <property name="suffix" value=".log"/> <!-- optional -->
+    <property name="compression-format" value="gzip"/> 
+ </log-listener>
+</logger>

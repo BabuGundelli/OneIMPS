@@ -1,0 +1,88 @@
+import com.olivia.jswitch.imps.msg.IMPSMsg;
+import com.olivia.jswitch.imps.msg.IMPSMsgType;
+import com.olivia.jswitch.imps.msg.MsgFactory;
+import com.olivia.jswitch.imps.msg.SimpleTag;
+import com.olivia.jswitch.imps.annotations.CIPResponse;
+import com.olivia.jswitch.imps.annotations.CIPVerificationResponse;
+import com.olivia.jswitch.imps.annotations.MIPResponse;
+import com.olivia.jswitch.imps.annotations.P2AResponse;
+import com.olivia.jswitch.imps.annotations.P2AVerificationResponse;
+import com.olivia.jswitch.imps.annotations.P2PResponse;
+import com.olivia.jswitch.imps.annotations.P2PVerificationResponse;
+import org.jpos.iso.ISOUtil;
+
+ String handleIMPS(Object obj){
+    IMPSMsg imps = (IMPSMsg) obj;
+        if(imps.getValue("001").equals("45")){ //P2P 
+		   IMPSMsg res=IMPSMsgType.P2PResponse.create(imps);
+		   res.putValue(P2PResponse.BENEFICIARY_NAME.tag(),"Bene Customer1");
+		   return res.pack(); 	
+		}else if(imps.getValue("001").equals("32")){//Enquire
+		   IMPSMsg res=IMPSMsgType.P2PVerificationResponse.create(imps);
+		   res.putValue(P2PVerificationResponse.BENEFICIARY_NAME.tag(),"Bene Customer1");
+		   return res.pack(); 
+		}else if(imps.getValue("001").equals("46")){ 
+		   IMPSMsg res=IMPSMsgType.MIPResponse.create(imps);
+		   res.putValue(MIPResponse.REMITTER_NAME.tag(),"Remitter Customer1");
+		   return res.pack();
+		}else if(imps.getValue("001").equals("47")){ //P2M
+		   IMPSMsg res=IMPSMsgType.CIPResponse.create(imps);
+		   res.putValue(CIPResponse.BENEFICIARY_NAME.tag(),"Bene Merchant1");
+		   res.putValue(CIPResponse.MCC.tag(),"1234");
+		   return res.pack(); 	
+		}else if(imps.getValue("001").equals("33")){//Enquire
+		IMPSMsg res=IMPSMsgType.CIPVerificationResponse.create(imps);
+		   res.putValue(CIPVerificationResponse.BENEFICIARY_NAME.tag(),"Bene Merchant1");
+		   res.putValue(CIPVerificationResponse.MCC.tag(),"1234");
+		   return res.pack(); 	
+		}else if(imps.getValue("001").equals("48")){ //P2A  IFSC 
+		   IMPSMsg res=IMPSMsgType.P2AResponse.create(imps);
+		   res.putValue(P2AResponse.BENEFICIARY_NAME.tag(),"Customer A");
+		   return res.pack(); 	
+		}else if(imps.getValue("001").equals("34")){ //P2A  IFSC 
+		   IMPSMsg res=IMPSMsgType.P2AVerificationResponse.create(imps);
+		   res.putValue(P2AVerificationResponse.BENEFICIARY_NAME.tag(),"Bene Ac Holder");
+		   return res.pack(); 	
+		}
+		return "";
+  }
+  
+  if(message.getMTI().equals("0800")){
+	message.setResponseMTI();
+	message.set(39,"00");
+	source.send(message);
+}
+int a=0;
+//Process the Request and create response
+if(message.getMTI().equals("1200")){
+ 
+    String rc="000";
+    
+    message.setResponseMTI();
+	message.set(39,rc);
+	message.set(125,"IMPSMOBINQ|8016752367|0762010290340|A|SAHIN ISLAM");
+	//message.set(125,"S827989|05-06-2023 00:00:00|Srikanth|sagar|pnb|ewrtyuihgfdcvbngfghjgvbnbgfhjhgfvbn");
+	message.set(126," IMP/CCP/0444513658/0457965905|tyukjgjj|GVCAR");
+	//message.set(126," IMP/CCP/0444513658/0457965905");
+ 
+	
+ 
+	//byte[] dd=message.pack();
+	//System.out.println("Send>>>")
+    //source.send(message);
+    return message;
+ }
+
+ /*if(message.getMTI().equals("1420")){
+ 
+    String rc="000";
+    
+    message.setResponseMTI();
+	message.set(39,rc);
+	
+	
+ 
+	//byte[] dd=message.pack();
+	//System.out.println("Send>>>"+dd.length)
+    source.send(message);
+ }*/

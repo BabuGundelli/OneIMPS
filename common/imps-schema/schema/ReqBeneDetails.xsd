@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:upi="http://npci.org/upi/schema/"
+           targetNamespace="http://npci.org/upi/schema/"
+           elementFormDefault="unqualified"
+           attributeFormDefault="unqualified">
+
+    <!-- Import or Include External Schema -->
+    <xs:include schemaLocation="UPI-Common.xsd" />
+
+    <!-- Main Element: ReqBeneDetails -->
+    <xs:element name="ReqBeneDetails">
+        <xs:annotation>
+            <xs:documentation>
+                This API will be used by the PSPs when their customer
+                wants to add a beneficiary within PSP application.
+            </xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="Head" type="upi:headType" />
+                <xs:element name="Txn" type="upi:payTrans" />
+                <xs:element name="Remitter" type="upi:RemitterType" />
+                <xs:element name="Beneficiary" type="upi:BeneficiaryType" />
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    
+
+</xs:schema>
