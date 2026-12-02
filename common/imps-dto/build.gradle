@@ -38,7 +38,7 @@ jacocoTestReport {
         html.required = true
     }
 }
-group = 'olivecrypto-oneimps'
+group = 'olivecrypto-oneimpssit'
 
 apply from: 'version.gradle'
 version = loadVersion().getVersion()
